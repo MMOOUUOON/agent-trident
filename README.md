@@ -1,7 +1,10 @@
 # agent-trident
 
-**Three AI coding engines, one coordinator.** Claude Code plans and judges; Codex CLI, Antigravity and headless Claude
-work side by side in their own git worktrees - with the rules that keep them from wrecking each other's work.
+**Run Claude Code, Codex CLI and Antigravity side by side on one repo - each in its own git worktree - without them
+wrecking each other's work.** Claude Code plans and judges; the other engines do the long hands-on jobs.
+
+**For you if** you already use two or more AI coding CLIs, have long jobs to run unattended (overnight, while away), and
+want a small, readable set of skills and rules instead of a framework.
 
 Born from months of running long unattended game-dev jobs (modelling, rigging, map fixes, UI, sound) on one shared
 Windows machine. Everything here is plain Claude Code skills: Markdown + a few PowerShell scripts.
@@ -16,18 +19,35 @@ Windows machine. Everything here is plain Claude Code skills: Markdown + a few P
 
 ## Install
 
-Copy the folders under `skills/` into `~/.claude/skills/` (all projects) or `<project>/.claude/skills/` (one project):
+**With the skills.sh CLI** (works with Claude Code and other agents that read `SKILL.md`):
+
+```bash
+npx skills add MMOOUUOON/agent-trident                      # all three skills, into the current project
+npx skills add MMOOUUOON/agent-trident -g                   # available across all projects
+npx skills add MMOOUUOON/agent-trident --skill trident-rules -a claude-code   # one skill, one agent
+```
+
+Run `npx skills --help` for the current options.
+
+**Or copy manually** - the folders under `skills/` go into `~/.claude/skills/` (all projects) or
+`<project>/.claude/skills/` (one project):
 
 ```powershell
 git clone https://github.com/MMOOUUOON/agent-trident
 Copy-Item agent-trident\skills\* "$HOME\.claude\skills\" -Recurse
 ```
 
+```bash
+git clone https://github.com/MMOOUUOON/agent-trident
+cp -r agent-trident/skills/* ~/.claude/skills/
+```
+
 Claude Code picks them up by their descriptions; or call one directly, e.g. `/trident-engines`.
+The skill text works anywhere; the bundled scripts are PowerShell (see Requirements).
 
-## Quick start
+## Quick start (about 30 seconds)
 
-1. Write one prompt file per job (template in `trident-engines`).
+1. Install (above). Write one prompt file per job (template in `trident-engines`).
 2. List the jobs:
    ```json
    [
@@ -48,7 +68,7 @@ rarely, in one bundle.
 
 ## Requirements
 
-- Windows + PowerShell 7 (scripts), git 2.20+ (worktrees).
+- Windows + PowerShell 7 for the bundled scripts (only run on Windows so far), git 2.20+ (worktrees).
 - Any of: [Claude Code](https://claude.com/claude-code) (`claude`), [Codex CLI](https://github.com/openai/codex) (`codex`,
   or the Windows Codex app, whose bundled CLI is found automatically), Google Antigravity (`antigravity-ide`),
   [Gemini CLI](https://github.com/google-gemini/gemini-cli) (`gemini`).
